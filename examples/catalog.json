@@ -1,0 +1,208 @@
+{
+  "request": {
+    "request_id": "demo-17",
+    "route": "catalog.resolve@1",
+    "as_of": "2026-12-12",
+    "inputs": {
+      "text": "زوج كراتن X17",
+      "supplier_ref": "S4"
+    },
+    "limits": {
+      "deadline_ms": 200
+    }
+  },
+  "response": {
+    "request_id": "demo-17",
+    "status": "ok",
+    "output": {
+      "sku": "X17",
+      "quantity": 24,
+      "unit": "piece"
+    },
+    "evidence": [
+      "parse-17",
+      "catalog-A-42/pack-S4-X17"
+    ],
+    "missing": [],
+    "strategy": "dated-pack-lookup@1",
+    "snapshot": "A-42"
+  },
+  "parse": {
+    "sku": "X17",
+    "cartons": 2
+  },
+  "columns": [
+    "supplier",
+    "sku",
+    "start",
+    "end",
+    "lot",
+    "size"
+  ],
+  "rows": {
+    "a": [
+      "S4",
+      "X17",
+      "2026-01-01",
+      null,
+      "L1",
+      12
+    ],
+    "old": [
+      "S4",
+      "X17",
+      "2026-01-01",
+      "2026-12-01",
+      "L1",
+      12
+    ],
+    "current": [
+      "S4",
+      "X17",
+      "2026-12-01",
+      null,
+      "L2",
+      10
+    ],
+    "revised": [
+      "S4",
+      "X17",
+      "2026-01-01",
+      null,
+      "L1",
+      8
+    ],
+    "other": [
+      "S5",
+      "X17",
+      "2026-01-01",
+      null,
+      "L2",
+      6
+    ],
+    "different": [
+      "S4",
+      "X18",
+      "2026-01-01",
+      null,
+      "L2",
+      6
+    ]
+  },
+  "cases": [
+    [
+      "A",
+      [
+        "a"
+      ],
+      {},
+      24
+    ],
+    [
+      "B",
+      [
+        "old",
+        "current"
+      ],
+      {},
+      20
+    ],
+    [
+      "November",
+      [
+        "old",
+        "current"
+      ],
+      {
+        "as_of": "2026-11-30"
+      },
+      24
+    ],
+    [
+      "boundary",
+      [
+        "old",
+        "current"
+      ],
+      {
+        "as_of": "2026-12-01"
+      },
+      20
+    ],
+    [
+      "overlap",
+      [
+        "a",
+        "current"
+      ],
+      {},
+      "lot_ref"
+    ],
+    [
+      "chosen",
+      [
+        "a",
+        "current"
+      ],
+      {
+        "lot_ref": "L2"
+      },
+      20
+    ],
+    [
+      "conflict",
+      [
+        "a",
+        "revised"
+      ],
+      {},
+      "conflict"
+    ],
+    [
+      "revision",
+      [
+        "revised"
+      ],
+      {},
+      16
+    ],
+    [
+      "unrelated",
+      [
+        "other",
+        "different"
+      ],
+      {},
+      "pack_mapping"
+    ],
+    [
+      "mixed",
+      [
+        "a",
+        "other",
+        "different"
+      ],
+      {},
+      24
+    ],
+    [
+      "unknown lot",
+      [
+        "a"
+      ],
+      {
+        "lot_ref": "L3"
+      },
+      "pack_mapping"
+    ],
+    [
+      "duplicate",
+      [
+        "a",
+        "a"
+      ],
+      {},
+      24
+    ]
+  ]
+}

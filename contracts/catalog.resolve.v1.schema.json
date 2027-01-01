@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "catalog.resolve@1 message",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/success"
+    },
+    {
+      "$ref": "#/$defs/clarification"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "route": {
+          "const": "catalog.resolve@1"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "inputs": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "supplier_ref": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "lot_ref": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "text",
+            "supplier_ref"
+          ],
+          "additionalProperties": false
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "deadline_ms": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "deadline_ms"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "request_id",
+        "route",
+        "as_of",
+        "inputs",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "success": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "output": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "unit": {
+              "const": "piece"
+            }
+          },
+          "required": [
+            "sku",
+            "quantity",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "missing": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "strategy": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "snapshot": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "request_id",
+        "status",
+        "output",
+        "evidence",
+        "missing",
+        "strategy",
+        "snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "clarification": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "const": "needs_input"
+        },
+        "missing": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "pack_mapping",
+              "lot_ref",
+              "sku",
+              "supplier_ref",
+              "quantity",
+              "unit"
+            ]
+          }
+        }
+      },
+      "required": [
+        "request_id",
+        "status",
+        "missing"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "conflict",
+            "unsupported",
+            "denied",
+            "budget_exceeded",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
